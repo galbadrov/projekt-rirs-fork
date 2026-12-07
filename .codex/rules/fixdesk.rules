@@ -1,0 +1,32 @@
+prefix_rule(
+    pattern = ["rm", ["-rf", "-fr"]],
+    decision = "forbidden",
+    justification = "Rekurzivno prisilno brisanje v agentni seji je prepovedano.",
+    match = ["rm -rf backend", "rm -fr frontend"],
+)
+
+prefix_rule(
+    pattern = ["rm", ["-r", "-R", "--recursive"], ["-f", "--force"]],
+    decision = "forbidden",
+    match = ["rm -r -f backend", "rm --recursive --force frontend"],
+)
+
+prefix_rule(
+    pattern = ["rm", ["-f", "--force"], ["-r", "-R", "--recursive"]],
+    decision = "forbidden",
+    match = ["rm -f -r backend"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease"]],
+    decision = "forbidden",
+    justification = "Objavi namensko vejo z običajnim git push.",
+    match = ["git push --force origin", "git push --force-with-lease origin"],
+    not_match = ["git push -u origin feature/test"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", "origin", ["--force", "-f", "--force-with-lease"]],
+    decision = "forbidden",
+    match = ["git push origin -f feature/test"],
+)
