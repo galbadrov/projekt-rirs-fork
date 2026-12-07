@@ -40,6 +40,26 @@ Migracija ustvari tabele, ne pa uporabnikov ali kategorij. Te je treba pred upor
 | Lokalni razvoj | Docker Compose, npm |
 | Nadzor različic | Git, GitHub |
 
+## Agentno programiranje
+
+Za delo na projektu uporabljamo **OpenAI Codex CLI**. V terminalu odpri koren repozitorija z Node.js 24 in zaženi:
+
+```sh
+codex
+```
+
+Ob prvi uporabi preglej projektno konfiguracijo, potrdi zaupanje repozitoriju in v `/hooks` potrdi projektni ESLint hook. Za nastavitev Chromiuma in preizkus Playwright MCP sledi [vodniku za Codex](docs/08-agentno-programiranje.md).
+
+| Datoteka ali mapa | Namen |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Ukazi za namestitev, zagon, lint, teste in gradnjo ter pravila za spremembe projekta. |
+| [.agents/skills/](.agents/skills/) | Ponovljiva postopka za razvoj Express API-ja in pisanje backend testov. |
+| [.codex/config.toml](.codex/config.toml) | Profil dovoljenj in konfiguracija Playwright MCP. |
+| [.codex/hooks.json](.codex/hooks.json) in [.codex/hooks/](.codex/hooks/) | Prijava in izvedba ESLint hooka po urejanju TypeScripta. |
+| [.codex/rules/](.codex/rules/) | Pravila za nevarne ukaze. |
+| [docs/specs/](docs/specs/) | Specifikacije, tehnični načrti in naloge za posamezne funkcionalnosti. |
+| [Uporabniške zgodbe](docs/05-uporabniske-zgodbe.md), [ADR-ji](docs/adr/) in [wireframe-i](docs/06-wireframes.md) | Kriteriji sprejema, arhitekturne odločitve in zasnova vmesnika. |
+
 ## Dokumentacija
 
 Dokumentacija projekta je v mapi [`docs/`](docs/):
