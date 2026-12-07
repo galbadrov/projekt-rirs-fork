@@ -37,6 +37,8 @@ VITE_API_URL='' npm run build --prefix frontend -- --outDir "$(mktemp -d)/dist"
 
 Gradnja frontenda uporabi svežo začasno mapo, zato lahko ukaz ponoviš tudi z obstoječo lokalno gradnjo.
 
+Pri spremembah v `mcp-server/` izvedi tudi `npm ci --prefix mcp-server`, `npm run typecheck --prefix mcp-server` in `npm run test --prefix mcp-server`. Za preizkus z dejanskim API-jem uporabi namenski račun v lokalni testni bazi. Navodila za zagon Codexa z orodji FixDesk so v [mcp-server/README.md](mcp-server/README.md).
+
 ## Struktura in kontekst
 
 - `backend/src/index.ts` sestavi Express aplikacijo. Poti so v `backend/src/routes/`, avtorizacija v `backend/src/middleware/`, dostop do baze v `backend/src/db.ts`, testi v `backend/test/`.

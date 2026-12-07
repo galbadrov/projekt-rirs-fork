@@ -39,6 +39,7 @@ type Props = {
   role: UserRole;
   currentUserId: number;
   refreshKey?: number;
+  onAssignmentChanged?: () => void;
 };
 
 const statusLabels: Record<TicketStatus, string> = {
@@ -59,6 +60,7 @@ export default function TicketList({
   role,
   currentUserId,
   refreshKey = 0,
+  onAssignmentChanged,
 }: Props) {
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [status, setStatus] = useState("");
@@ -146,6 +148,7 @@ export default function TicketList({
             : ticket
         )
     );
+    onAssignmentChanged?.();
     }
 
 

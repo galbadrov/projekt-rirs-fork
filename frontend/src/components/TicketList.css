@@ -54,7 +54,8 @@
 }
 
 .ticket-filters button,
-.empty-tickets button {
+.empty-tickets button,
+.technician-workload button {
   padding: 10px 14px;
   border: 1px solid #cbd5e1;
   background: white;
