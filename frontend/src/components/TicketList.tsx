@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import "./TicketList.css";
 import TicketAssignment from "./TicketAssignment";
 import TicketStatusActions from "./TicketStatusActions";
@@ -63,9 +63,12 @@ export default function TicketList({
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [status, setStatus] = useState("");
   const [priority, setPriority] = useState("");
+  const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedTicket, setSelectedTicket] = useState<number | null>(null);
+  const appliedSearch = role === "ADMIN" ? search : "";
 
   useEffect(() => {
     const controller = new AbortController();
@@ -79,6 +82,7 @@ export default function TicketList({
 
         if (status) params.set("status", status);
         if (priority) params.set("priority", priority);
+        if (appliedSearch) params.set("q", appliedSearch);
 
         const query = params.toString();
 
@@ -113,11 +117,18 @@ export default function TicketList({
     void loadTickets();
 
     return () => controller.abort();
-  }, [status, priority, role, refreshKey]);
+  }, [status, priority, appliedSearch, role, refreshKey]);
+
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSearch(searchInput.trim());
+  }
 
   function resetFilters() {
     setStatus("");
     setPriority("");
+    setSearchInput("");
+    setSearch("");
   }
 
 
@@ -175,6 +186,23 @@ export default function TicketList({
       </div>
 
       <div className="ticket-filters">
+        {role === "ADMIN" && (
+          <form className="ticket-search" role="search" onSubmit={submitSearch}>
+            <div>
+              <label htmlFor="ticket-search">Iskanje zahtevkov</label>
+              <input
+                id="ticket-search"
+                type="search"
+                placeholder="Številka, naslov ali opis"
+                maxLength={200}
+                value={searchInput}
+                onChange={(event) => setSearchInput(event.target.value)}
+              />
+            </div>
+            <button type="submit">Išči</button>
+          </form>
+        )}
+
         <div>
           <label htmlFor="status-filter">Status</label>
           <select
@@ -218,7 +246,7 @@ export default function TicketList({
 
       {!loading && !error && tickets.length === 0 && (
         <div className="empty-tickets">
-          <p>Ni zahtevkov za izbrane filtre.</p>
+          <p>{appliedSearch ? "Ni najdenih zahtevkov." : "Ni zahtevkov za izbrane filtre."}</p>
           <button type="button" onClick={resetFilters}>
             Ponastavi filtre
           </button>

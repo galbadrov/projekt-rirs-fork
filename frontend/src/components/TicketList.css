@@ -24,7 +24,15 @@
   margin-bottom: 24px;
 }
 
-.ticket-filters > div {
+.ticket-search {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.ticket-filters > div,
+.ticket-search > div {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -35,7 +43,8 @@
   font-weight: 600;
 }
 
-.ticket-filters select {
+.ticket-filters select,
+.ticket-search input {
   min-width: 170px;
   padding: 10px;
   border: 1px solid #cbd5e1;

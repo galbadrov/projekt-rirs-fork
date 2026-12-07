@@ -115,18 +115,23 @@ router.post("/", requireAuth, async (req, res) => {
   }
 });
 
-// GET /api/tickets - Pregled in filtriranje zahtevkov
+// GET /api/tickets - Pregled, filtriranje in iskanje zahtevkov
 router.get("/", requireAuth, async (req, res) => {
   try {
     const user = res.locals.user;
 
     const status = req.query.status;
     const priority = req.query.priority;
+    const q = req.query.q;
+    const search = typeof q === "string" ? q.trim() : "";
 
     // Preverjanje veljavnosti filtrov
     if (
       (status !== undefined && !isTicketStatus(status)) ||
-      (priority !== undefined && !isPriority(priority))
+      (priority !== undefined && !isPriority(priority)) ||
+      (q !== undefined && typeof q !== "string") ||
+      search.length > 200 ||
+      search.includes("\0")
     ) {
       res.status(400).json({
         message: "Invalid filters",
@@ -155,6 +160,20 @@ router.get("/", requireAuth, async (req, res) => {
 
     if (isPriority(priority)) {
       where.priority = priority;
+    }
+
+    if (/^#?[0-9]+$/.test(search)) {
+      const id = Number(search.replace(/^#/, ""));
+      if (id < 1 || id > 2_147_483_647) {
+        res.json([]);
+        return;
+      }
+      where.id = id;
+    } else if (search) {
+      // Prisma za contains v PostgreSQL uporablja vzorec LIKE.
+      const contains = search.replace(/[\\%_]/g, "\\$&");
+      const text = { contains, mode: "insensitive" } as const;
+      where.OR = [{ title: text }, { description: text }];
     }
 
     const tickets = await prisma.ticket.findMany({
