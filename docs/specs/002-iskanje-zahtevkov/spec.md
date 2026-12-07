@@ -12,4 +12,4 @@ Kot IT administrator želim iskati zahtevke po številki, naslovu ali opisu, da 
 
 ## Pogodba API-ja
 
-`GET /api/tickets` sprejme izbirni parameter `q` z največ 200 znaki po obrezu. API ponovljen ali predolg parameter zavrne s HTTP 400. Če je poizvedba sestavljena samo iz števk z izbirnim začetnim znakom `#`, API išče po ID-ju. Številka zunaj razpona ID-ja vrne prazen seznam. Prazna poizvedba uporabi obstoječi prikaz seznama.
+`GET /api/tickets` sprejme izbirni parameter `q` z največ 200 znaki po obrezu. Ponovljen ali predolg parameter ter poizvedba z ničelnim znakom sprožijo HTTP 400. Če je poizvedba sestavljena samo iz števk z izbirnim začetnim znakom `#`, API išče po ID-ju. Številka zunaj razpona ID-ja vrne prazen seznam. Prazna poizvedba uporabi obstoječi prikaz seznama.

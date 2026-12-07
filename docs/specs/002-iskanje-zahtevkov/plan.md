@@ -1,7 +1,7 @@
 # Tehnični načrt · US-08
 
 1. V `backend/src/routes/ticket.routes.ts` razširi obstoječi `GET /api/tickets`. Validiraj izbirni parameter `q` skupaj s trenutnima filtroma. Uporabi obstoječo avtentikacijo, omejitve po vlogah, obliko odgovora in vrstni red.
-2. V isto Prisma poizvedbo dodaj natančno ujemanje po `id` ali pogoj `OR` nad `title` in `description`. Za besedilo uporabi `contains` z `mode: "insensitive"` ter ubeži posebne znake vzorca PostgreSQL. Za številko zunaj razpona 32-bitnega ID-ja vrni prazen seznam. Uporabi obstoječa polja tabel.
+2. V isto Prisma poizvedbo dodaj natančno ujemanje po `id`. Za besedilo uporabi `contains` z `mode: "insensitive"` ter ubeži posebne znake vzorca PostgreSQL. Za številko zunaj razpona 32-bitnega ID-ja vrni prazen seznam. Uporabi obstoječa polja tabel.
 3. V `frontend/src/components/TicketList.tsx` dodaj označeno iskalno polje in gumb **Išči** za administratorja. Podano poizvedbo posreduj obstoječemu nalaganju seznama prek `URLSearchParams` in ponovno uporabi preklic zastarelih zahtev. Ob ponastavitvi počisti vnos, oddano poizvedbo, status in prioriteto. Pri praznem rezultatu prikaži sporočilo glede na to, ali je bila iskalna poizvedba oddana.
 4. S skilloma [fixdesk-api](../../../.agents/skills/fixdesk-api/SKILL.md) in [fixdesk-backend-tests](../../../.agents/skills/fixdesk-backend-tests/SKILL.md) preveri HTTP odzive, pogoje Prisma, omejitve vseh vlog in kombiniranje filtrov. V lokalnem brskalniku s testnimi podatki preveri še iskanje po številki, naslovu in opisu, odsotnost zadetkov ter ponastavitev.
 5. Zaženi preverbe iz `AGENTS.md`. V pull requestu zabeleži uporabljeno orodje, model, uporabnikov pregled načrta, morebitne popravke in ročne posege ter spremembe navodil za agenta, ki so iz njih izšle.

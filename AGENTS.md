@@ -51,6 +51,7 @@ Gradnja frontenda uporabi svežo začasno mapo, zato lahko ukaz ponoviš tudi z 
 - Sledi konfiguraciji ESLint v delu projekta, ki ga urejaš. Za funkcije in spremenljivke uporabi `camelCase`. Komponente React in njihova imena datotek so v `PascalCase`. Poti backenda uporabljajo končnico `.routes.ts`.
 - V relativnih uvozih backenda ohrani končnico `.js` za Node ESM. Teste poimenuj `*.test.ts` ali `*.test.tsx`. Testne scenarije in uporabniška besedila piši v slovenščini.
 - Ohrani obstoječe preverjanje vlog in lastništva na strežniku ter obliko odgovorov JSON. Generirano kodo Prisma obnovi z ukazom za generiranje.
+- Pri razširitvi seznama zahtevkov združi nove filtre s pogoji dostopa v isti poizvedbi Prisma. V testih preveri kombinacijo filtrov in vidnost za vse tri vloge.
 - Delaj na namenski veji in oddaj pull request v `main`.
 
 ## Varnost in orodja

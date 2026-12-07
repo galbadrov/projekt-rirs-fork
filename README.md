@@ -42,7 +42,7 @@ Migracija ustvari tabele, ne pa uporabnikov ali kategorij. Te je treba pred upor
 
 ## Agentno programiranje
 
-Za delo na projektu uporabljamo **OpenAI Codex CLI**. V terminalu odpri koren repozitorija z Node.js 24 in zaženi:
+Za delo na projektu uporabljamo **OpenAI Codex CLI**. V terminalu se premakni v koren repozitorija in uporabi Node.js 24. Sejo odpre ukaz `codex`.
 
 ```sh
 codex
@@ -72,6 +72,7 @@ Dokumentacija projekta je v mapi [`docs/`](docs/):
 - [Wireframe-i](docs/06-wireframes.md)
 - [Agentno programiranje s Codex CLI](docs/08-agentno-programiranje.md)
 - [Specifikacija US-02 · Samodejno določanje prioritete](docs/specs/001-samodejna-prioriteta/spec.md)
+- [Specifikacija US-08 · Iskanje zahtevkov](docs/specs/002-iskanje-zahtevkov/spec.md)
 - ADR-ji
   - [0001 - React, TypeScript in Vite za frontend](docs/adr/0001-react-typescript-vite.md)
   - [0002 - Node.js, Express in TypeScript za backend](docs/adr/0002-node-express-typescript.md)
@@ -96,6 +97,7 @@ FixDesk omogoča:
 - Ustvarjanje novih IT zahtevkov.
 - Pregled zahtevkov glede na uporabniško vlogo.
 - Filtriranje zahtevkov po statusu in prioriteti.
+- Iskanje zahtevkov po številki, naslovu ali opisu v administratorskem pogledu.
 - Dodeljevanje zahtevkov IT-tehnikom.
 - Spreminjanje statusa zahtevkov.
 - Vnos opisa rešitve.
