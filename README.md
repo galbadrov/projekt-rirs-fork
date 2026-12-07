@@ -55,6 +55,7 @@ Ob prvi uporabi preglej projektno konfiguracijo, potrdi zaupanje repozitoriju in
 | [AGENTS.md](AGENTS.md) | Ukazi za namestitev, zagon, lint, teste in gradnjo ter pravila za spremembe projekta. |
 | [.agents/skills/](.agents/skills/) | Ponovljiva postopka za razvoj Express API-ja in pisanje backend testov. |
 | [.codex/config.toml](.codex/config.toml) | Profil dovoljenj in konfiguracija Playwright MCP. |
+| [mcp-server/](mcp-server/README.md) | Zagon lokalnega strežnika MCP za branje in oddajo zahtevkov prek API-ja FixDesk. |
 | [.codex/hooks.json](.codex/hooks.json) in [.codex/hooks/](.codex/hooks/) | Prijava in izvedba ESLint hooka po urejanju TypeScripta. |
 | [.codex/rules/](.codex/rules/) | Pravila za nevarne ukaze. |
 | [docs/specs/](docs/specs/) | Specifikacije, tehnični načrti in naloge za posamezne funkcionalnosti. |
