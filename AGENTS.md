@@ -29,8 +29,8 @@ Izvedi vse spodnje ukaze. Če kateri pade, odpravi vzrok ali ob predaji navedi k
 ```sh
 npm run lint --prefix backend
 npm run lint --prefix frontend
-JWT_SECRET=fixdesk-local-test-secret-at-least-32 npm run test:coverage --prefix backend
-npm run test:coverage --prefix frontend
+JWT_SECRET=fixdesk-local-test-secret-at-least-32 npm run test --prefix backend
+npm run test --prefix frontend
 npm run build --prefix backend
 VITE_API_URL='' npm run build --prefix frontend
 ```

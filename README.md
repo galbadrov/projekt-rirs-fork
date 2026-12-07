@@ -728,7 +728,7 @@ Backend ob oddaji izračuna in shrani prioriteto po [matriki vpliva in nujnosti]
 
 ## 13. Preverjanje kode
 
-Ukazi za lint, teste s pokritostjo in gradnjo obeh delov so v [AGENTS.md](AGENTS.md#preverjanje-pred-oddajo).
+Ukazi za lint, teste in gradnjo obeh delov so v [AGENTS.md](AGENTS.md#preverjanje-pred-oddajo). CI uporablja `test:coverage` in shrani poročila o pokritosti.
 
 ## 14. Ustavitev aplikacije
 
