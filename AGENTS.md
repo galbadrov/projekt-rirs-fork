@@ -32,8 +32,10 @@ npm run lint --prefix frontend
 JWT_SECRET=fixdesk-local-test-secret-at-least-32 npm run test --prefix backend
 npm run test --prefix frontend
 npm run build --prefix backend
-VITE_API_URL='' npm run build --prefix frontend
+VITE_API_URL='' npm run build --prefix frontend -- --outDir "$(mktemp -d)/dist"
 ```
+
+Gradnja frontenda uporabi svežo začasno mapo, zato lahko ukaz ponoviš tudi z obstoječo lokalno gradnjo.
 
 ## Struktura in kontekst
 
