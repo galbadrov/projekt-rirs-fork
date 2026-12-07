@@ -50,6 +50,8 @@ Dokumentacija projekta je v mapi [`docs/`](docs/):
 - [Arhitektura in tehnološki sklad](docs/04-arhitektura-in-tehnoloski-sklad.md)
 - [Uporabniške zgodbe in kriteriji sprejema](docs/05-uporabniske-zgodbe.md)
 - [Wireframe-i](docs/06-wireframes.md)
+- [Agentno programiranje s Codex CLI](docs/08-agentno-programiranje.md)
+- [Specifikacija US-02 · Samodejno določanje prioritete](docs/specs/001-samodejna-prioriteta/spec.md)
 - ADR-ji
   - [0001 - React, TypeScript in Vite za frontend](docs/adr/0001-react-typescript-vite.md)
   - [0002 - Node.js, Express in TypeScript za backend](docs/adr/0002-node-express-typescript.md)
@@ -722,33 +724,11 @@ Prioriteta ima štiri možne vrednosti:
 - HIGH
 - CRITICAL
 
-V trenutni implementaciji backend pri ustvarjanju zahtevka še uporablja privzeto prioriteto `MEDIUM`.
-
-Samodejni izračun prioritete na podlagi vpliva in nujnosti je predvidena izboljšava.
-
-Ko bo implementiran, je treba preveriti vseh devet kombinacij vpliva in nujnosti ter njihovo ujemanje z določeno matriko prioritet.
+Backend ob oddaji izračuna in shrani prioriteto po [matriki vpliva in nujnosti](docs/specs/001-samodejna-prioriteta/spec.md#matrika). Vpliv `HIGH` in nujnost `HIGH` ustvarita zahtevek s prioriteto `CRITICAL`.
 
 ## 13. Preverjanje kode
 
-### Backend
-
-V mapi `backend/` izvedite:
-
-```powershell
-npm run typecheck
-npm run build
-```
-
-### Frontend
-
-V mapi `frontend/` izvedite:
-
-```powershell
-npm run lint
-npm run build
-```
-
-Vsi ukazi se morajo zaključiti brez napak.
+Ukazi za lint, teste s pokritostjo in gradnjo obeh delov so v [AGENTS.md](AGENTS.md#preverjanje-pred-oddajo).
 
 ## 14. Ustavitev aplikacije
 

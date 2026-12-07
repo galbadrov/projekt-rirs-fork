@@ -1,5 +1,7 @@
 # Pregled prevzetega projekta
 
+Ta dokument opisuje stanje ob prevzemu projekta. Poznejša izvedba US-02 je dokumentirana v [specifikaciji samodejne prioritete](specs/001-samodejna-prioriteta/spec.md).
+
 ## Obseg pregleda
 
 Pregledani so bili projektna dokumentacija, arhitekturne odločitve (ADR), podatkovni model, backend in frontend koda ter navodila za lokalni zagon. Rešitev uporablja React in TypeScript na frontendu, Express in TypeScript na backendu, PostgreSQL ter Prisma ORM. Dostop je zaščiten z JWT v `HttpOnly` piškotku in s preverjanjem vlog `EMPLOYEE`, `TECHNICIAN` ter `ADMIN`.

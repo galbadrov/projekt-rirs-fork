@@ -1,0 +1,50 @@
+default_permissions = "fixdesk"
+
+[features.network_proxy]
+enabled = true
+
+[permissions.fixdesk]
+extends = ":workspace"
+
+[permissions.fixdesk.filesystem]
+"~/.ssh" = "deny"
+
+[permissions.fixdesk.filesystem.":workspace_roots"]
+"**/.env" = "deny"
+"**/.env.local" = "deny"
+"**/.env.development" = "deny"
+"**/.env.production" = "deny"
+"**/.env.test" = "deny"
+"**/.env.staging" = "deny"
+"**/.env.*.local" = "deny"
+"**/*.env" = "deny"
+"**/*.pem" = "deny"
+"**/*.key" = "deny"
+"**/*.p12" = "deny"
+"**/*.pfx" = "deny"
+
+[permissions.fixdesk.network]
+enabled = true
+allow_local_binding = true
+
+[permissions.fixdesk.network.domains]
+"localhost" = "allow"
+"127.0.0.1" = "allow"
+
+[shell_environment_policy]
+ignore_default_excludes = false
+exclude = ["DATABASE_URL", "POSTGRES_PASSWORD", "SEED_USER_PASSWORD", "GH_TOKEN"]
+
+[mcp_servers.playwright]
+command = "npx"
+args = [
+  "--yes", "@playwright/mcp@0.0.86",
+  "--headless", "--isolated", "--browser", "chromium",
+  "--allowed-origins", "http://localhost:5173;http://localhost:3000",
+  "--block-service-workers",
+]
+startup_timeout_sec = 60
+enabled_tools = [
+  "browser_navigate", "browser_snapshot", "browser_click",
+  "browser_fill_form", "browser_select_option", "browser_type", "browser_close",
+]

@@ -15,6 +15,7 @@ coverage/
 .nyc_output/
 *.lcov
 playwright-report/
+.playwright-mcp/
 test-results/
 
 # Logs and runtime files

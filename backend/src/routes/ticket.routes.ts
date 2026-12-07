@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  Level,
   TicketStatus,
   Priority,
 } from "../generated/prisma/client.js";
@@ -13,10 +14,19 @@ import {
 
 const router = Router();
 
-const levels = ["LOW", "MEDIUM", "HIGH"] as const;
+const priorityByLevel = {
+  LOW: { LOW: "LOW", MEDIUM: "LOW", HIGH: "MEDIUM" },
+  MEDIUM: { LOW: "LOW", MEDIUM: "MEDIUM", HIGH: "HIGH" },
+  HIGH: { LOW: "MEDIUM", MEDIUM: "HIGH", HIGH: "CRITICAL" },
+} satisfies Record<Level, Record<Level, Priority>>;
 
+const levels = Object.values(Level);
 const statuses = Object.values(TicketStatus);
 const priorities = Object.values(Priority);
+
+function isLevel(value: unknown): value is Level {
+  return levels.some((level) => level === value);
+}
 
 function isTicketStatus(value: unknown): value is TicketStatus {
   return (
@@ -57,8 +67,8 @@ router.post("/", requireAuth, async (req, res) => {
       !description.trim() ||
       !Number.isSafeInteger(categoryId) ||
       categoryId <= 0 ||
-      !levels.includes(impact) ||
-      !levels.includes(urgency)
+      !isLevel(impact) ||
+      !isLevel(urgency)
     ) {
       res.status(400).json({
         message: "Invalid or missing ticket data",
@@ -87,7 +97,7 @@ router.post("/", requireAuth, async (req, res) => {
         createdBy: user.id,
         impact,
         urgency,
-        priority: "MEDIUM", // Začasno do implementacije US-02
+        priority: priorityByLevel[impact][urgency],
         status: "OPEN",
       },
     });
