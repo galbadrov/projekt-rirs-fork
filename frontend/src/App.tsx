@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import "./App.css";
 import TicketForm from "./components/TicketForm";
 import TicketList from "./components/TicketList";
+import TechnicianWorkload from "./components/TechnicianWorkload";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
@@ -24,6 +25,7 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [ticketRefreshKey, setTicketRefreshKey] = useState(0);
+  const [workloadRefreshKey, setWorkloadRefreshKey] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -143,10 +145,14 @@ function App() {
           <p>Uspešno ste prijavljeni v FixDesk.</p>
           {error && <p className="error" role="alert">{error}</p>}
         </section>
+        {user.role === "ADMIN" && (
+          <TechnicianWorkload refreshKey={workloadRefreshKey} />
+        )}
         <TicketList
           role={user.role}
           currentUserId={user.id}
           refreshKey={ticketRefreshKey}
+          onAssignmentChanged={() => setWorkloadRefreshKey((key) => key + 1)}
         />
         {user.role === "EMPLOYEE" && (
         <TicketForm
