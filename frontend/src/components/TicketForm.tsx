@@ -124,6 +124,7 @@ export default function TicketForm({ onCreated }: TicketFormProps) {
         <label htmlFor="ticket-title">Naslov težave</label>
         <input
           id="ticket-title"
+          aria-describedby="ticket-title-count"
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -131,6 +132,7 @@ export default function TicketForm({ onCreated }: TicketFormProps) {
           required
           placeholder="Npr. Računalnik se ne prižge"
         />
+        <small id="ticket-title-count">{title.length}/200</small>
 
         <label htmlFor="ticket-description">Opis težave</label>
         <textarea
