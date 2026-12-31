@@ -4,8 +4,8 @@
 
 - GitHub Issue Type `Feature`
 - Velikost `size:large`
-- Predvidena pot `docs/specs/issue-N/spec.md`
-- Številka zahtevka ni podana. `N` predstavlja dejansko številko zahtevka.
+- Predvidena pot `docs/specs/issue-9/spec.md`
+- GitHub issue #9
 
 ## Namen
 

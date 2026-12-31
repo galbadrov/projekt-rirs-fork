@@ -1,6 +1,6 @@
 # plan.md – Načrt izvedbe
 
-Predvidena pot `docs/specs/issue-N/plan.md`.
+Predvidena pot `docs/specs/issue-9/plan.md`.
 
 ## 1. Dogovorjene datoteke
 
@@ -10,7 +10,7 @@ Predvidena pot `docs/specs/issue-N/plan.md`.
 | `frontend/src/components/workloadView.ts` | Tipi in čista funkcija za pripravo pregleda |
 | `frontend/src/components/workloadView.test.ts` | Enotski testi Vitest |
 
-Dokumentacija obsega `spec.md`, `plan.md` in `tasks.md` v `docs/specs/issue-N/`. Implementacijske spremembe so omejene na tri navedene datoteke v `frontend`.
+Dokumentacija obsega `spec.md`, `plan.md` in `tasks.md` v `docs/specs/issue-9/`. Implementacijske spremembe so omejene na tri navedene datoteke v `frontend`.
 
 ## 2. Čista funkcija za pripravo podatkov
 

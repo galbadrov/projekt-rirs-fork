@@ -1,6 +1,6 @@
 # tasks.md – Seznam opravil
 
-Predvidena pot `docs/specs/issue-N/tasks.md`.
+Predvidena pot `docs/specs/issue-9/tasks.md`.
 
 ## 1. Specifikacija in priprava
 
@@ -8,20 +8,20 @@ Predvidena pot `docs/specs/issue-N/tasks.md`.
 - [x] Opredeliti merila sprejema MS-01–MS-10.
 - [x] Pripraviti načrt izvedbe, tveganja in načrt preverjanj.
 - [x] Pripraviti seznam opravil.
-- [ ] Nadomestiti `N` z dejansko številko zahtevka in pred implementacijo shraniti tri dokumente Markdown v `docs/specs/issue-N/`.
+- [x] Pred implementacijo shraniti tri dokumente Markdown v `docs/specs/issue-9/`.
 
 ## 2. Logika pregleda
 
 Datoteka `frontend/src/components/workloadView.ts`.
 
-- [ ] Opredeliti skupni tip `Technician` in tip petih načinov razvrščanja.
-- [ ] Implementirati čisto funkcijo `buildWorkloadView`.
-- [ ] Dodati normalizacijo izraza in iskanje po podnizu imena.
-- [ ] Ohraniti privzeti vrstni red in nespremenljivost vhodnih podatkov.
-- [ ] Implementirati abecedno razvrščanje v obeh smereh.
-- [ ] Implementirati številčno razvrščanje v obeh smereh z izenačenjem po imenu.
-- [ ] Izračunati število prikazanih tehnikov in vsoto zahtevkov.
-- [ ] Zagotoviti pravilno obravnavo ničelnih vrednosti in praznega nabora.
+- [x] Opredeliti skupni tip `Technician` in tip petih načinov razvrščanja.
+- [x] Implementirati čisto funkcijo `buildWorkloadView`.
+- [x] Dodati normalizacijo izraza in iskanje po podnizu imena.
+- [x] Ohraniti privzeti vrstni red in nespremenljivost vhodnih podatkov.
+- [x] Implementirati abecedno razvrščanje v obeh smereh.
+- [x] Implementirati številčno razvrščanje v obeh smereh z izenačenjem po imenu.
+- [x] Izračunati število prikazanih tehnikov in vsoto zahtevkov.
+- [x] Zagotoviti pravilno obravnavo ničelnih vrednosti in praznega nabora.
 
 Merila MS-01–MS-04 in MS-10.
 
@@ -29,13 +29,13 @@ Merila MS-01–MS-04 in MS-10.
 
 Datoteka `frontend/src/components/workloadView.test.ts`.
 
-- [ ] Pripraviti podatke z različnimi imeni, slovenskimi znaki, izenačenji in ničelnimi vrednostmi.
-- [ ] Pokriti privzeto urejanje, normalizacijo in iskanje s T01–T04.
-- [ ] Pokriti prazne rezultate s T05–T06.
-- [ ] Pokriti vse smeri urejanja in izenačenja s T07–T10.
-- [ ] Pokriti kombinirano filtriranje, povzetek in ničelne vrednosti s T11–T12.
-- [ ] Pokriti nespremenljivost vhoda in obnovitev vrstnega reda API s T13–T14.
-- [ ] Izvesti ciljne teste Vitest in odpraviti ugotovljene napake.
+- [x] Pripraviti podatke z različnimi imeni, slovenskimi znaki, izenačenji in ničelnimi vrednostmi.
+- [x] Pokriti privzeto urejanje, normalizacijo in iskanje s T01–T04.
+- [x] Pokriti prazne rezultate s T05–T06.
+- [x] Pokriti vse smeri urejanja in izenačenja s T07–T10.
+- [x] Pokriti kombinirano filtriranje, povzetek in ničelne vrednosti s T11–T12.
+- [x] Pokriti nespremenljivost vhoda in obnovitev vrstnega reda API s T13–T14.
+- [x] Izvesti ciljne teste Vitest in odpraviti ugotovljene napake.
 
 Merila MS-01–MS-05 in MS-10.
 
@@ -43,16 +43,16 @@ Merila MS-01–MS-05 in MS-10.
 
 Datoteka `frontend/src/components/TechnicianWorkload.tsx`.
 
-- [ ] Uvoziti skupni tip in funkcijo za izračun pregleda.
-- [ ] Dodati lokalno stanje iskalnega izraza in razvrščanja.
-- [ ] Dodati dostopno označeno iskalno polje in izbirnik petih možnosti.
-- [ ] Dodati gumb za ponastavitev obeh nastavitev.
-- [ ] Povezati prikazane vrstice s čisto funkcijo.
-- [ ] Dodati dostopen povzetek prikazanih tehnikov in zahtevkov.
-- [ ] Ločiti prazno bazo od stanja brez zadetkov.
-- [ ] Ohraniti prikaz nalaganja, napake, ničelnih vrednosti in semantiko tabele.
-- [ ] Ohraniti izbiro ob obeh vrstah osveževanja.
-- [ ] Ohraniti obstoječo pogodbo API, preklic zahtevkov in omejitev `ADMIN`.
+- [x] Uvoziti skupni tip in funkcijo za izračun pregleda.
+- [x] Dodati lokalno stanje iskalnega izraza in razvrščanja.
+- [x] Dodati dostopno označeno iskalno polje in izbirnik petih možnosti.
+- [x] Dodati gumb za ponastavitev obeh nastavitev.
+- [x] Povezati prikazane vrstice s čisto funkcijo.
+- [x] Dodati dostopen povzetek prikazanih tehnikov in zahtevkov.
+- [x] Ločiti prazno bazo od stanja brez zadetkov.
+- [x] Ohraniti prikaz nalaganja, napake, ničelnih vrednosti in semantiko tabele.
+- [x] Ohraniti izbiro ob obeh vrstah osveževanja.
+- [x] Ohraniti obstoječo pogodbo API, preklic zahtevkov in omejitev `ADMIN`.
 
 Merila MS-01–MS-09.
 

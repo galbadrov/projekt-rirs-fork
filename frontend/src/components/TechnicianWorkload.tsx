@@ -90,11 +90,10 @@ export default function TechnicianWorkload({ refreshKey }: { refreshKey: number 
       {!loading && error && (
         <p className="list-error" role="alert">Obremenjenosti tehnikov ni bilo mogoče naložiti.</p>
       )}
-      {!loading && !error && (
-        <p aria-live="polite" aria-atomic="true">
-          Prikazanih tehnikov: {technicianCount}. Nedokončanih zahtevkov: {totalActiveTicketCount}.
-        </p>
-      )}
+      <p aria-live="polite" aria-atomic="true">
+        {!loading && !error &&
+          `Prikazanih tehnikov: ${technicianCount}. Nedokončanih zahtevkov: ${totalActiveTicketCount}.`}
+      </p>
       {!loading && !error && (
         technicians.length === 0 ? (
           <p>Ni aktivnih tehnikov.</p>
