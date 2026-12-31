@@ -75,6 +75,136 @@ jobs:
             frontend/coverage/
           if-no-files-found: warn
 
+  e2e:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      video: ${{ steps.video.outputs.artifact-url }}
+      report: ${{ steps.report.outputs.artifact-url }}
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: fixdesk
+          POSTGRES_PASSWORD: fixdesk
+          POSTGRES_DB: fixdesk
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U fixdesk" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SEED_USER_PASSWORD: FixDeskTest2026
+      VITE_API_URL: ''
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup
+      - name: Pripravi testno bazo
+        working-directory: backend
+        run: |
+          npx prisma migrate deploy --config prisma7.config.ts
+          npx tsx src/seed.ts
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "INSERT INTO categories(name,description) VALUES ('IT','Test');"
+      - name: Zgradi aplikacijo in pripravi Chromium
+        run: |
+          npm run build --prefix backend
+          npm run build --prefix frontend
+          cd e2e
+          npm ci
+          npx playwright install --with-deps chromium
+      - run: npm test --prefix e2e
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        id: video
+        with:
+          name: failed-videos-${{ github.run_attempt }}
+          path: e2e/test-results/**/*.webm
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v6
+        id: report
+        if: always()
+        with:
+          name: playwright-${{ github.run_attempt }}
+          path: e2e/playwright-report/
+
+  megalinter:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      report: ${{ steps.report.outputs.artifact-url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: MegaLinter
+        shell: bash
+        run: bash .github/scripts/mega.sh "${{ github.event.pull_request.base.sha }}" 2>&1 | tee mega.log
+      - uses: actions/upload-artifact@v6
+        id: report
+        if: always()
+        with:
+          name: megalinter-${{ github.run_attempt }}
+          path: mega.log
+
+  agent-scan:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      changed: ${{ steps.files.outputs.changed }}
+      report: ${{ steps.report.outputs.artifact-url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: files
+        run: python3 .github/scripts/agents.py detect "${{ github.event.pull_request.base.sha }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v6
+        if: steps.files.outputs.changed == 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.files.outputs.changed == 'true'
+        run: pip install cisco-ai-skill-scanner==2.3.4
+      - name: Statični pregled agenta in Cisco Skill Scanner
+        if: steps.files.outputs.changed == 'true'
+        shell: bash
+        run: python3 .github/scripts/agents.py scan "${{ github.event.pull_request.base.sha }}" 2>&1 | tee agent.log
+      - uses: actions/upload-artifact@v6
+        id: report
+        if: always() && steps.files.outputs.changed == 'true'
+        with:
+          name: agent-scan-${{ github.run_attempt }}
+          path: agent.log
+
+  pr-report:
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: [lint, build, test, e2e, megalinter, agent-scan]
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        with:
+          script: |
+            const jobs = JSON.parse(process.env.RESULTS)
+            const lines = ['## FixDesk CI · ' + context.payload.pull_request.head.sha.slice(0, 8),
+              '| Preverjanje | Rezultat | Poročilo |', '|---|---|---|']
+            for (const [name, job] of Object.entries(jobs)) {
+              const { changed, report, video } = job.outputs
+              const status = changed === 'false' ? 'brez sprememb' : job.result
+              const links = []
+              if (report) links.push('[Poročilo](' + report + ')')
+              if (video) links.push('[Videoposnetki neuspešnih testov](' + video + ')')
+              lines.push('| ' + name + ' | ' + status + ' | ' + links.join(' · ') + ' |')
+            }
+            lines.push('', '[Podroben izpis zagona](' + context.serverUrl + '/' +
+              process.env.GITHUB_REPOSITORY + '/actions/runs/' + context.runId + ')')
+            await github.rest.issues.createComment({ ...context.repo,
+              issue_number: context.issue.number, body: lines.join('\n') })
+
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [lint, build, test]
