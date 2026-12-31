@@ -63,7 +63,7 @@ def context(issue, sha):
             raise ValueError("Path outside supported scope")
         files[path] = content(path, sha, True)
     rule = content("AGENTS.md", sha).split("## Zanka FixDesk")[-1]
-    description = f"{kind} {size}: {issue['title']}\n{issue['body']}"
+    description = f"#{issue['number']} {kind} {size}: {issue['title']}\n{issue['body']}"
     return rule + "\n" + description, files
 
 
@@ -151,6 +151,15 @@ def review(pr, brief, files):
     return comment(pr["number"], f"Codex {outcome} {pr['head']['sha']}\n\n{body}")
 
 
+def policy_passed(sha):
+    # GitHub returns newest first. Only the individual statuses include creator.
+    for status in pages(f"commits/{sha}/statuses"):
+        if status["context"] == "loop-policy":
+            return (status["state"] == "success" and
+                    (status.get("creator") or {}).get("login") == "github-actions[bot]")
+    return False
+
+
 def advance(issue, pr):
     n, sha = pr["number"], pr["head"]["sha"]
     if linked(pr) != issue["number"] or pr["draft"] or "needs-human" in labels(pr):
@@ -195,9 +204,7 @@ def advance(issue, pr):
         return
     if current["mergeable_state"] != "clean" or not decision(current)[0]:
         return
-    statuses = api(f"commits/{sha}/status")["statuses"]
-    if not any(s["context"] == "loop-policy" and s["state"] == "success"
-               and s["creator"]["login"] == "github-actions[bot]" for s in statuses):
+    if not policy_passed(sha):
         return
     if api("git/ref/heads/main")["object"]["sha"] != current["base"]["sha"]:
         return
