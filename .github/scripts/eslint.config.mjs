@@ -1,4 +1,5 @@
-import ts from 'typescript-eslint'
+import { createRequire } from 'node:module'
+const ts = createRequire(import.meta.url)('typescript-eslint')
 
 export default [
   ...ts.configs.recommended,

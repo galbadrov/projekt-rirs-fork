@@ -130,6 +130,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
+      eslint: ${{ steps.mega.outputs.TYPESCRIPT_ES }}
+      jscpd: ${{ steps.mega.outputs.COPYPASTE_JSCPD }}
+      semgrep: ${{ steps.mega.outputs.REPOSITORY_SEMGREP }}
+      trivy: ${{ steps.mega.outputs.REPOSITORY_TRIVY }}
       report: ${{ steps.report.outputs.artifact-url }}
     steps:
       - uses: actions/checkout@v6
@@ -137,6 +141,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: MegaLinter
+        id: mega
         shell: bash
         run: bash .github/scripts/mega.sh "${{ github.event.pull_request.base.sha }}" 2>&1 | tee mega.log
       - uses: actions/upload-artifact@v6
@@ -196,6 +201,9 @@ jobs:
               const { changed, report, video } = job.outputs
               const status = changed === 'false' ? 'brez sprememb' : job.result
               const links = []
+              for (const tool of ['eslint','jscpd','semgrep','trivy']) {
+                if (job.outputs[tool]) links.push(tool + ' ' + job.outputs[tool])
+              }
               if (report) links.push('[Poročilo](' + report + ')')
               if (video) links.push('[Videoposnetki neuspešnih testov](' + video + ')')
               lines.push('| ' + name + ' | ' + status + ' | ' + links.join(' · ') + ' |')

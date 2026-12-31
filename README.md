@@ -897,3 +897,5 @@ Za produkcijsko uporabo bi bilo treba dodatno urediti:
 - Ustrezno CSRF zaščito.
 - Varne produkcijske nastavitve piškotkov in CORS.
 - Produkcijsko infrastrukturo in nadzor storitev.
+
+Podrobnosti preverjanj PR, lokalni zagon Playwright in postopek po združitvi so v [vodniku za CI](docs/ci-pregledi.md).
