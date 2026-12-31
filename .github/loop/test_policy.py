@@ -20,6 +20,20 @@ def note(text, actor=policy.OWNER):
 
 
 class Rules(unittest.TestCase):
+    def test_latest_policy_status(self):
+        success = {"context": "loop-policy", "state": "success",
+                   "creator": {"login": "github-actions[bot]"}}
+        for statuses, expected in [
+            ([], False),
+            ([{"context": "other"}, success], True),
+            ([dict(success, state="pending"), success], False),
+            ([dict(success, creator=None)], False),
+            ([dict(success, creator={"login": "unknown"})], False),
+        ]:
+            with patch.object(worker, "pages", return_value=statuses) as fetch:
+                self.assertEqual(worker.policy_passed("abc"), expected)
+                fetch.assert_called_once_with("commits/abc/statuses")
+
     def test_sizes(self):
         for kind in ("Task", "Bug", "Feature"):
             for size in ("small", "large"):
