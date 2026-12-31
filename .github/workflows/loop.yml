@@ -1,0 +1,36 @@
+name: FixDesk loop
+on:
+  issue_comment:
+    types: [created, edited, deleted]
+  issues:
+    types: [labeled, unlabeled, typed, untyped, closed, reopened, edited]
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, labeled, unlabeled, ready_for_review, converted_to_draft]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    if: (github.event_name != 'pull_request_review' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+      statuses: write
+    concurrency:
+      group: policy-${{ github.event.issue.number || github.event.number }}
+    steps:
+      # Never checkout a contributor's head in a privileged workflow.
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github/loop
+      - run: python3 .github/loop/policy.py
+        env:
+          GH_TOKEN: ${{ github.token }}

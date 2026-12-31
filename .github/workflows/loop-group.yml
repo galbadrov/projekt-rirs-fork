@@ -1,0 +1,22 @@
+name: FixDesk queue policy
+on:
+  merge_group:
+    types: [checks_requested]
+jobs:
+  loop-policy:
+    if: github.event_name == 'merge_group'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github/loop
+      - run: python3 .github/loop/group.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Groups are configured to contain exactly one PR.
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read

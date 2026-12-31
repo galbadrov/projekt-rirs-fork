@@ -1,6 +1,8 @@
 name: CI/CD
 
 on:
+  merge_group:
+    types: [checks_requested]
   pull_request:
     branches: [main]
   push:
@@ -61,6 +63,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/setup
+      - name: Preveri pravila zanke
+        run: python3 -B -m unittest discover -s .github/loop
       - name: Testiraj backend in frontend
         run: |
           npm run test:coverage --prefix backend
@@ -76,7 +80,7 @@ jobs:
           if-no-files-found: warn
 
   e2e:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -126,7 +130,7 @@ jobs:
           path: e2e/playwright-report/
 
   megalinter:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
@@ -143,7 +147,7 @@ jobs:
       - name: MegaLinter
         id: mega
         shell: bash
-        run: bash .github/scripts/mega.sh "${{ github.event.pull_request.base.sha }}" 2>&1 | tee mega.log
+        run: bash .github/scripts/mega.sh "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}" 2>&1 | tee mega.log
       - uses: actions/upload-artifact@v6
         id: report
         if: always()
@@ -152,7 +156,7 @@ jobs:
           path: mega.log
 
   agent-scan:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     outputs:
@@ -164,7 +168,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - id: files
-        run: python3 .github/scripts/agents.py detect "${{ github.event.pull_request.base.sha }}" >> "$GITHUB_OUTPUT"
+        run: python3 .github/scripts/agents.py detect "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v6
         if: steps.files.outputs.changed == 'true'
         with:
@@ -174,7 +178,7 @@ jobs:
       - name: Statični pregled agenta in Cisco Skill Scanner
         if: steps.files.outputs.changed == 'true'
         shell: bash
-        run: python3 .github/scripts/agents.py scan "${{ github.event.pull_request.base.sha }}" 2>&1 | tee agent.log
+        run: python3 .github/scripts/agents.py scan "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}" 2>&1 | tee agent.log
       - uses: actions/upload-artifact@v6
         id: report
         if: always() && steps.files.outputs.changed == 'true'
