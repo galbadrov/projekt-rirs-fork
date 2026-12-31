@@ -1,0 +1,41 @@
+name: Poročilo za PR iz forka
+on:
+  workflow_run:
+    workflows: ["CI/CD"]
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  report:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      # No checkout or artifact downloads in this privileged workflow.
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const run = context.payload.workflow_run
+            const { data: pulls } = await github.rest.pulls.list({
+              ...context.repo, base: 'main', state: 'open',
+              head: run.head_repository.owner.login + ':' + run.head_branch
+            })
+            const pr = pulls.find(p => p.head.sha === run.head_sha &&
+              p.head.repo?.id === run.head_repository.id)
+            if (!pr) return
+            const args = { ...context.repo, run_id: run.id }
+            const { data: { jobs } } = await github.rest.actions.listJobsForWorkflowRun(args)
+            const { data: { artifacts } } = await github.rest.actions.listWorkflowRunArtifacts(args)
+            const lines = ['## FixDesk CI · [Zagon](' + run.html_url + ')']
+            for (const job of jobs) {
+              if (['lint','build','test','e2e','megalinter','agent-scan'].includes(job.name))
+                lines.push('- [' + job.name + '](' + job.html_url + ') — ' + job.conclusion)
+            }
+            for (const a of artifacts) {
+              if (/^(failed-videos|playwright|megalinter|agent-scan)-[0-9]+$/.test(a.name))
+                lines.push('- [' + a.name + '](' + run.html_url + '/artifacts/' + a.id + ')')
+            }
+            await github.rest.issues.createComment({ ...context.repo,
+              issue_number: pr.number, body: lines.join('\n') })

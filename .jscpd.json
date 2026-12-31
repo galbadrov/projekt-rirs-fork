@@ -1,0 +1,6 @@
+{
+  "threshold": 5,
+  "minLines": 8,
+  "minTokens": 65,
+  "ignore": ["**/node_modules/**", "**/generated/**", "**/dist/**", "**/build/**", "**/coverage/**", "**/out/**", "**/package-lock.json"]
+}
